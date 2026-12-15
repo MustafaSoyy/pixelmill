@@ -63,3 +63,5 @@ canvas{display:block;width:100%;height:auto}
 output{color:var(--accent);font-family:monospace}
 #kernel{background:var(--bg);padding:12px;border-radius:12px}
 #hist{min-height:55px}
+.layout > *{min-width:0}
+#looks{grid-template-columns:repeat(3,minmax(0,1fr))}
