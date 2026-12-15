@@ -1,8 +1,12 @@
 # PixelMill
 
+[![Tests](https://github.com/MustafaSoyy/pixelmill/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/MustafaSoyy/pixelmill/actions/workflows/test.yml)
+
 **[Open the studio ↗](https://mustafasoyy.github.io/pixelmill/)** · [Pixel pipeline](engine.mjs) · [Worker](worker.mjs) · [Tests](engine.test.mjs)
 
 A browser image editor with six looks, a split preview, RGB histograms and portable JSON recipes. Processing runs in a Web Worker. The application sends no image data to a server.
+
+[![PixelMill in Chrome](https://github.com/MustafaSoyy/MustafaSoyy/raw/refs/heads/main/pixelmill.png)](https://mustafasoyy.github.io/pixelmill/)
 
 ## First edit
 
