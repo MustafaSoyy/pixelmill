@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelMill · Local image studio</title><link rel="stylesheet" href="style.css"></head>
+<body><header><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><circle cx="16" cy="8" r="6"/><circle cx="12" cy="15" r="6"/></svg>PixelMill</b><div class="tools"><button id="open">Open image</button><input type="file" id="file" accept="image/jpeg,image/webp,image/png" hidden><button class="primary" id="download" disabled>Export PNG ↓</button></div></header>
+<main class="stack"><div class="row lead"><div><h1>Color studio</h1><p>Your image stays in this browser. Drop a JPEG, PNG or WebP to begin.</p></div>
+<div class="tools"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset edits</button></div></div>
+<div role="alert" id="error"></div>
+<div class="grid layout"><div class="stack">
+<section class="card"><div class="pad row"><h2 id="name">Alpine dusk</h2><small id="size"></small></div>
+<div id="stage"><canvas id="result"></canvas><canvas id="before"></canvas><span id="divider"></span><span class="left">Original</span><span class="right">Edited</span></div>
+<div class="pad stack"><div class="row"><label for="split">Compare</label><small id="state" role="status">Processing…</small></div><input type="range" id="split" min="0" max="100" value="40"><div class="row"><small>0% shows the full edit</small><button id="sample">Load demo</button></div></div></section>
+<section class="card pad stack"><div class="row"><h2>RGB distribution</h2><small>Edited image · 256 bins</small></div><canvas id="hist" width="768" height="98" aria-label="Red green and blue histogram"></canvas></section></div>
+<aside class="card pad stack"><div class="row"><h2>Looks</h2><small>01</small></div><div id="looks"></div><div class="row rule"><h2>Adjustments</h2><small>02</small></div>
+<div id="controls" class="stack"></div>
+<div class="row rule"><h2>Spatial filter</h2><small>03</small></div>
+<select id="filter" aria-label="Spatial filter"></select>
+<details><summary>Inspect 3 × 3 kernel</summary><pre id="kernel"></pre><p>Edges repeat the nearest pixel. The histogram counts nontransparent pixels before the comparison split.</p></details>
+<div class="tools rule"><button id="recipe">Save recipe</button><button id="read">Load recipe</button><input type="file" hidden id="json" accept=".json"></div></aside></div>
+</main><footer>PixelMill · Local processing · 2048 px working limit<a href="https://github.com/MustafaSoyy/pixelmill">Source &amp; tests ↗</a></footer><script type="module" src="app.mjs"></script></body></html>
