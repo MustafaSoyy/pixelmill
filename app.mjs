@@ -156,7 +156,25 @@ $('open').onclick=()=>$('file').click()
 $('file').onchange=e=>{open(e.target.files[0]);e.target.value=''}
 window.ondragover=e=>e.preventDefault()
 window.ondrop=e=>{e.preventDefault();open(e.dataTransfer.files[0])}
-$('download').onclick=()=>result.toBlob(blob=>{if(blob)save('pixelmill.png','image/png',blob)})
+const format=document.createElement('select')
+format.setAttribute('aria-label','Export format')
+for(const [key,name] of [['png','PNG'],['webp','WebP · 90%']]){
+  format.add(new Option(name,key))
+}
+$('download').before(format)
+format.onchange=()=>{$('download').textContent='Export '+(format.value==='png'?'PNG':'WebP')}
+window.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='z')return
+  if(e.target.closest('input,textarea,select,[contenteditable]'))return
+  e.preventDefault()
+  $(e.shiftKey?'redo':'undo').click()
+})
+$('download').onclick=()=>result.toBlob(blob=>{
+  if(!blob){$('error').textContent='Export failed. Try PNG.';return}
+  const ext=blob.type==='image/webp'?'webp':'png'
+  if(ext!==format.value)$('error').textContent='WebP unavailable. Saved a PNG instead.'
+  save('pixelmill.'+ext,blob.type,blob)
+},'image/'+format.value,0.9)
 $('recipe').onclick=()=>save('look.json','application/json',JSON.stringify(state,null,2))
 $('read').onclick=()=>$('json').click()
 $('json').onchange=async e=>{
