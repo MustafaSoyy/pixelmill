@@ -17,3 +17,7 @@ test('invalid recipes fail',()=>{
   for(const patch of [{filter:'constructor'},{warmth:'0'},{mix:-1},{contrast:101}])assert.throws(()=>validate({...defaults,...patch}))
 })
 test('desaturation yields equal channels',()=>assert.equal(new Set(run({saturation:-100}).out.slice(0,3)).size,1))
+
+test('filter must be a string, even in imported presets', () => {
+  assert.throws(() => validate({...defaults,filter:['Original']}))
+})
