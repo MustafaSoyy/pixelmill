@@ -7,7 +7,7 @@ export const kernels={
 }
 export const defaults={filter:'Original',exposure:0,contrast:0,saturation:0,warmth:0,mix:100}
 export function validate(settings){
-  if(!Object.hasOwn(kernels,settings.filter))throw Error('Unknown filter')
+  if(typeof settings?.filter!=='string'||!Object.hasOwn(kernels,settings.filter))throw Error('Unknown filter')
   for(const key of ['exposure','contrast','saturation','warmth','mix']){
     const v=settings[key]
     if(!Number.isInteger(v)||v>100||v<(key==='mix'?0:-100))throw Error('Invalid '+key)
